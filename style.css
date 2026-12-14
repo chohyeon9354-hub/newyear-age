@@ -1,0 +1,106 @@
+:root{--bg:#ffd23f;--ink:#2b1a10;--red:#ff3b3b;--kraft:#d9a066;--paper:#fffaf0;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow:hidden;
+  background-image:radial-gradient(circle at 20% 15%,#ffe58a 0 8%,transparent 8.5%),radial-gradient(circle at 85% 80%,#ffe58a 0 12%,transparent 12.5%);
+  -webkit-tap-highlight-color:transparent;user-select:none}
+#stage{position:relative;height:100dvh;max-width:520px;margin:0 auto;cursor:pointer}
+h1,h2,.tag,.bubble,button,.counter,.year,.stamp,#hint{font-family:"Jua",system-ui,sans-serif;font-weight:400}
+h1{font-size:clamp(28px,8vw,40px);line-height:1.15;margin:0;white-space:pre-line;text-align:center}
+.tag{display:inline-block;margin:0 auto;background:var(--ink);color:var(--bg);padding:6px 16px;border-radius:99px;font-size:18px}
+.tag.warn{background:var(--red);color:#fff}
+.small{font-size:16px;opacity:.8;text-align:center;margin:0;min-height:1.5em}
+
+.scene{position:absolute;inset:0;padding:48px 20px 90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;
+  opacity:0;visibility:hidden;transform:translateY(30px) scale(.96);transition:opacity .45s,transform .55s cubic-bezier(.3,1.6,.5,1),visibility 0s .45s}
+.scene.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s,transform .55s cubic-bezier(.3,1.6,.5,1)}
+.pic{position:relative;width:min(80vw,320px);aspect-ratio:1}
+
+/* 0 door */
+.doorframe{position:absolute;inset:6% 18% 0;background:var(--ink);border-radius:14px 14px 0 0;padding:10px 10px 0;perspective:600px}
+.doorleaf{position:relative;height:100%;background:var(--red);border-radius:8px 8px 0 0;transform-origin:left;box-shadow:inset 0 0 0 6px #e02a2a}
+.on .doorleaf{animation:knock 1s .4s infinite}
+.knob{position:absolute;right:14%;top:52%;width:18px;height:18px;border-radius:50%;background:var(--bg)}
+.plate{position:absolute;left:50%;top:18%;transform:translateX(-50%);background:var(--paper);padding:2px 10px;border-radius:6px;font-family:Jua;font-size:15px}
+.bell{position:absolute;right:2%;top:30%;font-size:44px}
+.on .bell{animation:ring .5s infinite alternate}
+@keyframes knock{0%,60%,100%{transform:none}70%{transform:translateX(-3px) rotate(-.6deg)}80%{transform:translateX(3px) rotate(.6deg)}}
+@keyframes ring{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+
+/* 1 courier */
+.bubble{position:relative;background:#fff;border:4px solid var(--ink);border-radius:24px;padding:14px 20px;font-size:clamp(21px,6vw,26px);line-height:1.25;text-align:center;white-space:pre-line}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-16px;width:24px;height:24px;background:#fff;border:solid var(--ink);border-width:0 4px 4px 0;transform:translateX(-50%) rotate(45deg)}
+.sheep{position:absolute;inset:0 10% 8%;width:80%;height:auto}
+.on .courier{animation:runIn .9s cubic-bezier(.3,1.4,.5,1) both}
+.on .sheep{animation:bob .45s .9s infinite alternate}
+.sweat{opacity:0}
+@keyframes runIn{from{transform:translateX(120vw) rotate(10deg)}to{transform:none}}
+@keyframes bob{to{transform:translateY(-6px) rotate(-2deg)}}
+.box{position:absolute;left:50%;bottom:4%;width:52%;aspect-ratio:1.15;transform:translateX(-50%)}
+.box .body{position:absolute;inset:18% 0 0;background:var(--kraft);border:4px solid var(--ink);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background-image:linear-gradient(90deg,transparent 44%,#c58a4f 44% 56%,transparent 56%)}
+.box .lid{position:absolute;left:-6%;right:-6%;top:6%;height:18%;background:#e8b47c;border:4px solid var(--ink);border-radius:8px;z-index:2}
+.label{background:var(--paper);border:3px solid var(--ink);padding:0 10px;border-radius:6px;font-family:Jua;font-size:clamp(16px,4.6vw,20px);position:relative}
+.fragile{font-size:11px;background:var(--red);color:#fff;padding:0 6px;border-radius:4px;position:relative}
+.plus{position:absolute;left:50%;top:10%;transform:translate(-50%,0) scale(0);font-family:Jua;font-size:clamp(60px,20vw,96px);color:var(--red);-webkit-text-stroke:3px var(--ink);z-index:1}
+
+/* 2 warning */
+.choices{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;position:relative}
+button{font-size:20px;border:4px solid var(--ink);border-radius:16px;padding:12px 22px;min-height:52px;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 5px 0 var(--ink);transition:transform .15s}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+button:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+#yes{background:var(--red);color:#fff}
+#no{position:relative;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.on h1[data-t=warning]{animation:shake .5s .3s 2}
+@keyframes shake{25%{transform:translateX(-8px) rotate(-2deg)}75%{transform:translateX(8px) rotate(2deg)}}
+
+/* 3 opening */
+.box.big{width:70%}
+.on .box.open{animation:wiggle .12s 6 alternate}
+.on .box.open .lid{animation:lidOff .7s .75s cubic-bezier(.2,.8,.4,1) forwards}
+.on .box.open .plus{animation:plusUp .8s .95s cubic-bezier(.3,1.8,.5,1) forwards}
+.scene[data-s="3"] .pop{opacity:0}
+.on .pop{animation:fadeUp .5s 1.5s forwards}
+@keyframes wiggle{from{transform:translateX(-50%) rotate(-4deg)}to{transform:translateX(-50%) rotate(4deg)}}
+@keyframes lidOff{to{transform:translate(60%,-260%) rotate(70deg);opacity:0}}
+@keyframes plusUp{to{transform:translate(-50%,-115%) scale(1)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* 4 counter */
+.counter{display:flex;align-items:flex-end;gap:6px;font-size:clamp(100px,34vw,150px);line-height:1}
+.roll{height:1em;overflow:hidden;color:var(--red);-webkit-text-stroke:4px var(--ink)}
+.roll span{display:block;height:1em;text-align:center}
+.roll .inner{transition:transform 1.6s cubic-bezier(.5,-0.4,.3,1.4)}
+.unit{font-size:.35em;padding-bottom:.15em}
+.bar{width:min(80%,300px);height:22px;border:4px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--red) 0 12px,#ff6b6b 12px 24px);transition:width 1.8s ease-out}
+
+/* 5 receipt */
+.receipt{position:relative;width:min(88vw,360px);background:var(--paper);border:4px solid var(--ink);border-radius:6px;padding:22px 22px 30px;box-shadow:8px 8px 0 var(--ink);transform:rotate(-2deg)}
+.receipt h2{margin:0 0 12px;font-size:26px;text-align:center;border-bottom:3px dashed var(--ink);padding-bottom:10px}
+.receipt dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0;font-size:16px}
+.receipt dt{font-weight:700;opacity:.65}
+.receipt dd{margin:0;overflow-wrap:anywhere}
+.receipt dl>*{opacity:0}
+.on .receipt dl>*{animation:fadeUp .3s forwards}
+.stamp{position:absolute;right:16px;bottom:20px;width:92px;height:92px;border:5px solid var(--red);border-radius:50%;color:var(--red);display:grid;place-items:center;text-align:center;line-height:1.05;font-size:24px;transform:rotate(-18deg) scale(3);opacity:0}
+.on .stamp{animation:stamp .35s 2.2s cubic-bezier(.5,0,.8,.4) forwards}
+@keyframes stamp{to{transform:rotate(-18deg) scale(1);opacity:.9}}
+
+/* 6 final */
+.year{font-size:clamp(84px,28vw,130px);line-height:1;color:#fff;-webkit-text-stroke:5px var(--ink);text-shadow:8px 8px 0 var(--red)}
+.on .year{animation:jelly 1s both}
+@keyframes jelly{0%{transform:scale(0)}50%{transform:scale(1.15,.9)}70%{transform:scale(.95,1.05)}100%{transform:none}}
+.final{color:var(--red)}
+.msg{white-space:pre-line;text-align:center;margin:0;font-size:18px;max-width:30ch}
+.sign{margin:0;font-family:Jua;font-size:20px}
+
+#hint{position:absolute;left:0;right:0;bottom:28px;text-align:center;margin:0;font-size:18px;opacity:.75;animation:blink 1.4s infinite;pointer-events:none}
+#hint.off{visibility:hidden}
+@keyframes blink{50%{opacity:.25}}
+
+#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}

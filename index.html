@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>새해 나이 배달</title>
+<meta name="claude:search" content="새해를 맞아 나이 한 살을 택배로 배달하는 귀엽고 웃긴 축하 페이지입니다. 화면을 탭할 때마다 양 택배기사 등장, 반품 불가 경고, 상자 개봉, 나이 숫자 올라가기, 수령증 도장, 축하 메시지 순으로 애니메이션이 이어집니다. 노란 배경에 손글씨 느낌 글꼴을 쓴 모바일 카드 형태입니다.">
+<meta property="og:title" content="📦 새해 나이 배달 왔습니다~">
+<meta property="og:description" content="반품 불가 상품이 도착했어요. 눌러서 확인해 보세요!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-live="polite">
+
+  <!-- 0. 띵동 -->
+  <section class="scene" data-s="0">
+    <p class="tag">띵동~ 띵동~</p>
+    <h1 data-t="doorbell"></h1>
+    <div class="pic door">
+      <div class="doorframe"><div class="doorleaf"><span class="knob"></span><span class="plate">우리집</span></div></div>
+      <div class="bell">🔔</div>
+    </div>
+  </section>
+
+  <!-- 1. 양 택배기사 -->
+  <section class="scene" data-s="1">
+    <div class="bubble" data-t="courierSays"></div>
+    <div class="pic courier">
+      <svg class="sheep" viewBox="0 0 220 240" aria-label="상자를 든 양 택배기사">
+        <g class="legs" fill="#3b2a22"><rect x="72" y="196" width="18" height="34" rx="9"/><rect x="130" y="196" width="18" height="34" rx="9"/></g>
+        <g fill="#fff" stroke="#2b1a10" stroke-width="5">
+          <circle cx="80" cy="150" r="34"/><circle cx="140" cy="150" r="34"/><circle cx="110" cy="130" r="40"/>
+          <circle cx="75" cy="185" r="28"/><circle cx="145" cy="185" r="28"/><circle cx="110" cy="190" r="32"/>
+        </g>
+        <g fill="#fff" stroke="#2b1a10" stroke-width="5"><circle cx="80" cy="58" r="18"/><circle cx="140" cy="58" r="18"/><circle cx="110" cy="46" r="22"/></g>
+        <ellipse cx="110" cy="92" rx="40" ry="38" fill="#3b2a22"/>
+        <ellipse cx="66" cy="82" rx="18" ry="9" fill="#3b2a22" transform="rotate(-25 66 82)"/>
+        <ellipse cx="154" cy="82" rx="18" ry="9" fill="#3b2a22" transform="rotate(25 154 82)"/>
+        <path d="M70 62 Q110 22 150 62 Z" fill="#ff3b3b" stroke="#2b1a10" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M140 60 h30 q6 0 4 6 h-36 z" fill="#ff3b3b" stroke="#2b1a10" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="110" cy="47" r="7" fill="#ffd23f"/>
+        <g class="eyes"><circle cx="95" cy="92" r="7" fill="#fff"/><circle cx="125" cy="92" r="7" fill="#fff"/><circle cx="96" cy="93" r="3.5" fill="#2b1a10"/><circle cx="126" cy="93" r="3.5" fill="#2b1a10"/></g>
+        <ellipse cx="84" cy="108" rx="7" ry="4" fill="#ff8fa3"/><ellipse cx="136" cy="108" rx="7" ry="4" fill="#ff8fa3"/>
+        <path d="M100 112 q10 10 20 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+        <path class="sweat" d="M160 70 q8 12 0 16 q-8 -4 0 -16z" fill="#7fd3ff"/>
+      </svg>
+      <div class="box" aria-hidden="true">
+        <div class="lid"></div>
+        <div class="body"><span class="label">나이 1살</span><span class="fragile">취급주의 · 반품불가</span></div>
+        <div class="plus">+1</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 반품 불가 -->
+  <section class="scene" data-s="2">
+    <p class="tag warn">⚠ 잠깐만요</p>
+    <h1 data-t="warning"></h1>
+    <div class="choices">
+      <button id="yes" type="button">네… 받을게요</button>
+      <button id="no" type="button">수령 거부</button>
+    </div>
+    <p class="small" id="noMsg"></p>
+  </section>
+
+  <!-- 3. 개봉 -->
+  <section class="scene" data-s="3">
+    <div class="pic opening">
+      <div class="box big open">
+        <div class="lid"></div>
+        <div class="body"><span class="label">나이 1살</span></div>
+        <div class="plus">+1</div>
+      </div>
+    </div>
+    <h1 class="pop" data-t="opened"></h1>
+  </section>
+
+  <!-- 4. 나이 카운터 -->
+  <section class="scene" data-s="4">
+    <p class="tag">현재 나이를 업데이트하는 중…</p>
+    <div class="counter"><div class="roll" id="roll"></div><span class="unit">살</span></div>
+    <div class="bar"><i id="barFill"></i></div>
+    <h1 data-t="ageLine"></h1>
+    <p class="small" data-t="ageJoke"></p>
+  </section>
+
+  <!-- 5. 수령증 -->
+  <section class="scene" data-s="5">
+    <div class="receipt">
+      <h2>나이 수령 확인서</h2>
+      <dl id="receiptRows"></dl>
+      <div class="stamp">수령<br>완료</div>
+    </div>
+  </section>
+
+  <!-- 6. 마지막 -->
+  <section class="scene" data-s="6">
+    <div class="year" id="bigYear"></div>
+    <h1 class="final" data-t="finalTitle"></h1>
+    <p class="msg" data-t="finalMessage"></p>
+    <p class="sign" id="sign"></p>
+    <div class="choices">
+      <button id="again" type="button">다시 보기</button>
+      <button id="copy" type="button">링크 복사</button>
+    </div>
+  </section>
+
+  <p id="hint">화면을 톡 눌러 주세요</p>
+  <div id="confetti" aria-hidden="true"></div>
+</main>
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
